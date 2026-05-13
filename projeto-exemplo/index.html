@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mapa Acessivel de Servicos</title>
+  <link rel="preconnect" href="https://unpkg.com">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet-routing-machine@3.2.12/dist/leaflet-routing-machine.css">
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <header class="navbar glass-card">
+    <div class="brand">Mapa Acessivel de Servicos</div>
+    <nav aria-label="Navegacao principal">
+      <ul class="nav-links">
+        <li><a href="#inicio">Inicio</a></li>
+        <li><a href="#formulario">Formulario</a></li>
+        <li><a href="#mapa">Mapa</a></li>
+        <li><a href="#acessibilidade">Acessibilidade</a></li>
+        <li><a href="#api-rest">API REST</a></li>
+        <li><a href="#seguranca">Seguranca</a></li>
+        <li><a href="#performance">Performance</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <section id="inicio" class="section hero">
+      <div class="hero-content">
+        <p class="eyebrow">Monitoria unificada front-end</p>
+        <h1>Front-End na pratica com mapas, APIs e acessibilidade</h1>
+        <p>
+          Uma aplicacao didatica que conecta HTML semantico, formularios, validacao,
+          seguranca, consumo de API, mapas interativos e boas praticas de acessibilidade.
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#formulario">Ver formulario</a>
+          <a class="btn btn-secondary" href="#mapa">Explorar mapa</a>
+        </div>
+      </div>
+      <div class="hero-visual image-card">
+        <img
+          class="image-3d floating-asset"
+          src="./assets/images/mapa-rota-monitor-smartphone-3d.png"
+          alt="Mockup com monitor e smartphone exibindo sistema de mapa e rota"
+        >
+      </div>
+    </section>
+
+    <section id="formulario" class="section">
+      <div class="section-heading">
+        <h2>Solicitacao de servico</h2>
+        <p>
+          Este formulario demonstra estrutura semantica, validacao no front-end, labels
+          acessiveis e mensagens de feedback.
+        </p>
+      </div>
+      <div class="section-grid two-columns">
+        <article class="glass-card form-card">
+          <form id="service-form" novalidate>
+            <div class="field">
+              <label for="nome">Nome</label>
+              <input id="nome" name="nome" type="text" required autocomplete="name">
+            </div>
+            <div class="field">
+              <label for="email">E-mail</label>
+              <input id="email" name="email" type="email" required autocomplete="email">
+            </div>
+            <div class="field">
+              <label for="tipo-servico">Tipo de servico</label>
+              <select id="tipo-servico" name="tipo-servico" required>
+                <option value="">Selecione</option>
+                <option value="manutencao">Manutencao urbana</option>
+                <option value="transporte">Transporte acessivel</option>
+                <option value="iluminacao">Iluminacao publica</option>
+                <option value="sinalizacao">Sinalizacao viaria</option>
+              </select>
+            </div>
+            <div class="field-grid">
+              <div class="field">
+                <label for="origem">Origem</label>
+                <input id="origem" name="origem" type="text" required>
+              </div>
+              <div class="field">
+                <label for="destino">Destino</label>
+                <input id="destino" name="destino" type="text" required>
+              </div>
+            </div>
+            <button class="btn btn-primary" type="submit">Enviar solicitacao</button>
+            <p id="form-message" class="form-message" role="status" aria-live="polite"></p>
+          </form>
+        </article>
+        <aside class="image-card">
+          <img
+            class="image-3d"
+            src="./assets/images/formulario-solicitacao-servico-3d.png"
+            alt="Ilustracao 3D de formulario de solicitacao de servico"
+          >
+          <div class="info-card">
+            <h3>Aprendizado em contexto real</h3>
+            <p>
+              Cada campo reforca boas praticas de semantica, validacao e clareza na experiencia do usuario.
+            </p>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section id="mapa" class="section">
+      <div class="section-heading">
+        <h2>Mapa interativo com rota</h2>
+        <p>Exemplo de integracao com Leaflet, OpenStreetMap e Leaflet Routing Machine.</p>
+      </div>
+      <div id="map" class="map" aria-label="Mapa interativo"></div>
+      <div class="section-grid cards-5">
+        <article class="feature-card"><h3>Marcador</h3><p>Pontos no mapa para destacar locais relevantes.</p></article>
+        <article class="feature-card"><h3>Origem</h3><p>Endereco inicial para calculo de deslocamento.</p></article>
+        <article class="feature-card"><h3>Destino</h3><p>Endereco final para orientar a navegacao.</p></article>
+        <article class="feature-card"><h3>Rota</h3><p>Trajeto calculado automaticamente com o plugin de rotas.</p></article>
+        <article class="feature-card"><h3>Coordenadas</h3><p>Latitude e longitude usadas para posicionamento preciso.</p></article>
+      </div>
+    </section>
+
+    <section id="acessibilidade" class="section section-grid two-columns">
+      <div>
+        <div class="section-heading">
+          <h2>Acessibilidade Web A11y</h2>
+          <p>
+            Boas praticas como HTML semantico, labels, contraste, foco visivel e mensagens acessiveis
+            tornam a aplicacao mais inclusiva.
+          </p>
+        </div>
+        <div class="section-grid cards-3">
+          <article class="feature-card"><h3>HTML semantico</h3><p>Estrutura clara para usuarios e leitores de tela.</p></article>
+          <article class="feature-card"><h3>Labels</h3><p>Associacao correta entre campos e descricoes.</p></article>
+          <article class="feature-card"><h3>Contraste</h3><p>Leitura mais confortavel em diferentes telas.</p></article>
+          <article class="feature-card"><h3>Navegacao por teclado</h3><p>Fluxo utilizavel sem depender do mouse.</p></article>
+          <article class="feature-card"><h3>aria-live</h3><p>Mensagens dinamicas anunciadas de forma acessivel.</p></article>
+          <article class="feature-card"><h3>Lighthouse / WAVE / axe</h3><p>Ferramentas para auditoria continua de acessibilidade.</p></article>
+        </div>
+      </div>
+      <aside class="image-card">
+        <img
+          class="image-3d floating-asset"
+          src="./assets/images/acessibilidade-a11y-recursos-3d.png"
+          alt="Conjunto de icones 3D representando acessibilidade e A11y"
+        >
+      </aside>
+    </section>
+
+    <section id="api-rest" class="section section-grid two-columns">
+      <div>
+        <div class="section-heading">
+          <h2>API REST e comunicacao cliente-servidor</h2>
+          <p>
+            Mostra como o front-end conversa com servidores usando JSON, fetch e metodos HTTP.
+          </p>
+        </div>
+        <div class="section-grid cards-5">
+          <article class="feature-card"><h3>GET</h3><p>Consulta dados no servidor.</p></article>
+          <article class="feature-card"><h3>POST</h3><p>Cria novos registros.</p></article>
+          <article class="feature-card"><h3>PUT</h3><p>Atualiza recurso completo.</p></article>
+          <article class="feature-card"><h3>PATCH</h3><p>Atualiza parte de um recurso.</p></article>
+          <article class="feature-card"><h3>DELETE</h3><p>Remove dados de forma controlada.</p></article>
+        </div>
+        <article class="code-card" aria-label="Exemplo de consumo de API">
+<pre><code>async function buscarServicos() {
+  const resposta = await fetch('/api/servicos');
+  if (!resposta.ok) throw new Error('Falha ao carregar');
+  const dados = await resposta.json();
+  return dados;
+}</code></pre>
+        </article>
+      </div>
+      <aside class="image-card">
+        <img
+          class="image-3d"
+          src="./assets/images/api-rest-json-servidor-3d.png"
+          alt="Ilustracao 3D de API REST conectando servidor, JSON e aplicacao"
+        >
+      </aside>
+    </section>
+
+    <section id="seguranca" class="section section-grid two-columns">
+      <div>
+        <div class="section-heading">
+          <h2>Seguranca aplicada ao front-end</h2>
+          <p>
+            No front-end, e importante evitar exposicao de dados sensiveis, tomar cuidado com XSS e
+            usar textContent quando o conteudo vem do usuario.
+          </p>
+        </div>
+        <div class="section-grid cards-3">
+          <article class="feature-card"><h3>XSS</h3><p>Sanitizar e tratar entradas recebidas de usuarios.</p></article>
+          <article class="feature-card"><h3>innerHTML vs textContent</h3><p>Preferir textContent para mensagens de entrada.</p></article>
+          <article class="feature-card"><h3>Tokens</h3><p>Armazenar credenciais com estrategia segura.</p></article>
+          <article class="feature-card"><h3>API keys</h3><p>Evitar expor chaves sensiveis diretamente no cliente.</p></article>
+          <article class="feature-card"><h3>HTTPS</h3><p>Criptografia de trafego entre cliente e servidor.</p></article>
+          <article class="feature-card"><h3>Validacao no back-end</h3><p>Toda regra critica deve ser validada no servidor.</p></article>
+        </div>
+      </div>
+      <aside class="image-card">
+        <img
+          class="image-3d floating-asset"
+          src="./assets/images/seguranca-login-protecao-3d.png"
+          alt="Ilustracao 3D de seguranca com login protegido"
+        >
+      </aside>
+    </section>
+
+    <section id="feedback" class="section section-grid two-columns">
+      <div>
+        <div class="section-heading">
+          <h2>Feedback de interface</h2>
+          <p>
+            Mensagens de sucesso, erro e atencao ajudam o usuario a entender o que aconteceu.
+          </p>
+        </div>
+        <div class="status-grid">
+          <span class="badge status-success">Sucesso</span>
+          <span class="badge status-error">Erro</span>
+          <span class="badge status-warning">Atencao</span>
+          <span class="badge status-primary">Primario</span>
+          <span class="badge status-secondary">Secundario</span>
+        </div>
+        <div class="section-grid cards-3">
+          <article class="feature-card"><h3>Sucesso</h3><p>Confirma a conclusao de uma acao.</p></article>
+          <article class="feature-card"><h3>Erro</h3><p>Mostra falhas e orienta a correcao.</p></article>
+          <article class="feature-card"><h3>Atencao</h3><p>Destaca pontos que exigem revisao.</p></article>
+        </div>
+      </div>
+      <aside class="section-grid">
+        <div class="image-card">
+          <img
+            class="image-3d"
+            src="./assets/images/notificacao-sucesso-dashboard-3d.png"
+            alt="Ilustracao 3D de notificacao de sucesso em interface moderna"
+          >
+        </div>
+        <div class="image-card">
+          <img
+            class="image-3d"
+            src="./assets/images/botoes-badges-estados-ui-3d.png"
+            alt="Ilustracao 3D com botoes e badges de estados da interface"
+          >
+        </div>
+      </aside>
+    </section>
+
+    <section id="performance" class="section section-grid two-columns">
+      <div>
+        <div class="section-heading">
+          <h2>Navegadores, DevTools e performance</h2>
+          <p>
+            Navegadores interpretam HTML, CSS e JavaScript. O DevTools ajuda a inspecionar elementos,
+            depurar erros, analisar rede e medir performance.
+          </p>
+        </div>
+        <div class="section-grid cards-3">
+          <article class="feature-card"><h3>Elements</h3><p>Inspeciona e ajusta a arvore de elementos.</p></article>
+          <article class="feature-card"><h3>Console</h3><p>Depura logs, erros e comportamentos de script.</p></article>
+          <article class="feature-card"><h3>Network</h3><p>Analisa requisicoes, tamanho e tempo de resposta.</p></article>
+          <article class="feature-card"><h3>Lighthouse</h3><p>Mede performance, acessibilidade e boas praticas.</p></article>
+          <article class="feature-card"><h3>Compatibilidade</h3><p>Compara suporte entre navegadores.</p></article>
+          <article class="feature-card"><h3>Performance</h3><p>Otimiza renderizacao e experiencia de uso.</p></article>
+        </div>
+      </div>
+      <aside class="image-card">
+        <img
+          class="image-3d floating-asset"
+          src="./assets/images/navegadores-performance-devtools-3d.png"
+          alt="Painel 3D representando navegadores, metricas e performance"
+        >
+      </aside>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>Monitoria de Desenvolvimento Web Front-End — Projeto didatico.</p>
+  </footer>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+  <script src="https://unpkg.com/leaflet-routing-machine@3.2.12/dist/leaflet-routing-machine.min.js"></script>
+  <script src="./script.js"></script>
+</body>
+</html>
